@@ -4,7 +4,10 @@ import com.projectpractice.content_calendar.model.Content;
 import com.projectpractice.content_calendar.model.Status;
 import com.projectpractice.content_calendar.model.Type;
 import jakarta.annotation.PostConstruct;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -43,6 +46,17 @@ public class ContentCollectionRepository {
     }
 
     public void save(Content content) {
+        contentList.removeIf(c->c.id().equals(content.id()));
         contentList.add(content);
+    }
+
+
+    public boolean existsById(Integer id) {
+        return contentList.stream().filter(c->c.id().equals(id)).count()==1;
+    }
+
+
+    public void delete(Integer id) {
+        contentList.removeIf(c->c.id().equals(id));
     }
 }

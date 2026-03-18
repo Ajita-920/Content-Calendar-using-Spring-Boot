@@ -11,6 +11,7 @@ public class MyWebConfig {
 
     @Bean
     public RestTemplate restTemplate(){
+
         return new RestTemplateBuilder().build();
     }
 
